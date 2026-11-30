@@ -8,7 +8,9 @@
     "export": [
       "/app/output/deck.pdf"
     ],
-    "source_map": "page_evidence_map.json + template_contract.json；备注放主张+来源"
+    "source_map": "page_evidence_map.json + template_contract.json；备注放主张+来源",
+    "build_report": "build_report.json（构建器产物清单：ok/元素数/图层数/missing_source_anchor）",
+    "spec": "spec.json（填入真实材料内容后交给构建器）"
   },
   "evidence_map": {
     "page-1": {
