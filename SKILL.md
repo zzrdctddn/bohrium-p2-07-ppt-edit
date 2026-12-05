@@ -38,6 +38,9 @@ license: MIT
 ### v24 真实产物完成度锚点（务实优先，追求 complete & rigorous）
 交付前实测三项写入 `result.json`：① PPTX 页数 = `slide_contract` 指定页数，每页一主张 + 一证据定位，`claim_ledger` 与页面一一对应；② 起始 deck 的母版/版式/占位符就地保留并逐项记 `preserved_elements`；③ 长标题/多图/大表按适配规则处理并记 `adaptation_log`，导出参数实测。任一未达标记 `partial`，禁止装饰性堆砌掩盖内容缺失。
 
+### v25 交付前语义一致性自检（低分项重点）
+落盘前回读 `result.json` 与 SKILL §0：① 每页一个主张且 `claim_ledger` 与页面一一对应，条数 = 实际页数；② 起始 deck 母版/版式/占位符若提供必须就地保留并记 `preserved_elements`；③ `adaptation_log`（长标题/多图/大表）逐条指向真实页面；④ 预览件可打开、参数实测；自检用 §5 清单人工核对并记录 `change_log`，不依赖不存在的脚本。任一不符先修产物。
+
 ## 1. 执行契约（Harbor Harness，最高优先级）
 平台把本 Skill 装到 `/skills/weekly-skill`，用官方 DeepSeek Harness 在 3 个固定案例上真实执行，预算 **64 请求 / 900 秒 / 每次 16384 tokens**。把预算花在真实内容与产物上，不写长篇自述。
 
