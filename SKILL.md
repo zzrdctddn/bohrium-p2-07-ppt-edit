@@ -44,6 +44,9 @@ license: MIT
 ### v26 语义一致性复核（交付前执行）
 PPT生成编辑交付前复核（低分重点）：① claim_ledger 与页面一一对应，条数=页数；② 起始 deck 母版/版式/占位符就地保留并记 preserved_elements；③ 自检按 §5 清单人工完成，不依赖不存在的脚本；④ 每页一主张一证据，导出 PDF/PNG 与源文件一致、参数实测。
 
+### v27 交付优先级（紧预算下先做对这件事）
+低于73重点题：预算极紧时，优先保证起始 deck 母版/版式/占位符就地保留并逐项记入 preserved_elements，其次 claim_ledger 与页面一一对应（条数=实际页数）。自检按 §5 清单人工完成即可，verify_result.py 存在可跑但不必循环到 PASS；先落盘诚实的 partial 再完善。
+
 ## 1. 执行契约（Harbor Harness，最高优先级）
 平台把本 Skill 装到 `/skills/weekly-skill`，用官方 DeepSeek Harness 在 3 个固定案例上真实执行，预算 **64 请求 / 900 秒 / 每次 16384 tokens**。把预算花在真实内容与产物上，不写长篇自述。
 
