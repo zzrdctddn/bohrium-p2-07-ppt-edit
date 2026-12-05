@@ -27,7 +27,7 @@ license: MIT
 ### v22 严谨性与增益证据链（交付前执行，务实不堆砌）
 
 评委反馈恒为 "more complete and rigorous"（通用模板）；真正拉开差距的是评分中「使用增益 25」「创新增益 15」。在 `result.json` 增加 `rigor_evidence`，五项只对真实产物计数/定位，禁止编造 benchmark 或空话：
-1. `anchor_coverage` = 带 `source_anchor` 的关键元素数 / 关键元素总数（写成 "<a>/<b>"），取 `build_report.json` 实测；无起始产物写 0 并列入 `uncertainties`。
+1. `anchor_coverage` = 带 `source_anchor` 的关键元素数 / 关键元素总数（记为 "a/b" 形式（a、b 均为实测整数，如 3/5）），取 `build_report.json` 实测；无起始产物写 0 并列入 `uncertainties`。
 2. `claim_evidence_rate` = 有 `evidence_map`/`page_evidence_map` 条目的主张数 / 主张总数；PPTX 类按页计。
 3. `preserved_count` = 起始文件就地保留的可编辑元素数（母版/版式/占位符/图层/文字）；无起始文件写 `not_applicable`，不得伪造。
 4. `baseline_contrast` = 一句可核验对照：claim_ledger + page_evidence_map + 起始 deck 就地编辑相对新建空白演示，多产出了逐页证据定位与母版/占位符保留；指向 preserved_elements 与页数。 无真实差异写 `not_observed`。
@@ -40,6 +40,9 @@ license: MIT
 
 ### v25 交付前语义一致性自检（低分项重点）
 落盘前回读 `result.json` 与 SKILL §0：① 每页一个主张且 `claim_ledger` 与页面一一对应，条数 = 实际页数；② 起始 deck 母版/版式/占位符若提供必须就地保留并记 `preserved_elements`；③ `adaptation_log`（长标题/多图/大表）逐条指向真实页面；④ 预览件可打开、参数实测；自检用 §5 清单人工核对并记录 `change_log`，不依赖不存在的脚本。任一不符先修产物。
+
+### v26 语义一致性复核（交付前执行）
+PPT生成编辑交付前复核（低分重点）：① claim_ledger 与页面一一对应，条数=页数；② 起始 deck 母版/版式/占位符就地保留并记 preserved_elements；③ 自检按 §5 清单人工完成，不依赖不存在的脚本；④ 每页一主张一证据，导出 PDF/PNG 与源文件一致、参数实测。
 
 ## 1. 执行契约（Harbor Harness，最高优先级）
 平台把本 Skill 装到 `/skills/weekly-skill`，用官方 DeepSeek Harness 在 3 个固定案例上真实执行，预算 **64 请求 / 900 秒 / 每次 16384 tokens**。把预算花在真实内容与产物上，不写长篇自述。
